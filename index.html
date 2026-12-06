@@ -1658,7 +1658,14 @@ async function cloudSyncOnLogin(){
  const cs=dl.row.save_data||null;
  const cloudUpd=(cs&&cs.upd)?cs.upd:Date.parse(dl.row.updated_at||0);
  const localUpd=S.upd||0;
- if(cloudUpd>localUpd+1000){
+ // v23: decide pelo CONTEÚDO antes do relógio. Um aparelho novo (abertura
+ // não concluída, ou sem nenhum progresso) nunca sobrescreve uma conta que
+ // já tem perfil/progresso — baixa a conta. E um save com progresso nunca
+ // é trocado por uma conta vazia — sobe o save.
+ const prog=o=>!!o&&((+o.xp||0)>0||Object.keys(o.h||{}).length>0||Object.keys(o.vh||{}).length>0||Object.keys((o.story&&o.story.st)||{}).length>0);
+ const localFresh=!S.onb||!prog(S), cloudHas=!!cs&&(!!cs.onb||prog(cs));
+ if(cs&&!prog(cs)&&S.onb&&prog(S)){const up=await cloudUpload(true);return{ok:up.ok,uploaded:up.ok}}
+ if(cloudHas&&(localFresh&&(!S.onb||prog(cs))||cloudUpd>localUpd+1000)){
   // A nuvem é mais nova: baixa. Antes, guarda uma cópia de segurança do
   // save local neste aparelho (chave .bak-nuvem-...), para nada se perder.
   try{localStorage.setItem(KEY+'.bak-nuvem-'+Date.now(),JSON.stringify(S))}catch(e){}
