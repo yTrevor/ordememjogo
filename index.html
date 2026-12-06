@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-title" content="Ordem em Jogo">
 <meta name="theme-color" content="#0f1c3f">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <title>Ordem em Jogo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -1455,7 +1455,7 @@ const SB_KEY='sb_publishable_exEB-P24EP4Lmcn5GPaW4A_MnG9Tuop';
 // for aberto de outra origem (cópia local, pré-visualização, PWA antigo),
 // o Supabase devolveria para essa origem — no caso do Igor, localhost —
 // e o Safari mostraria "não pôde se conectar ao servidor".
-const SITE_URL='https://ordememjogo.site/';
+const SITE_URL='https://ordememjogo.netlify.app/';
 const RB={rows:null,offline:false,loading:false,lastFetch:0,lastTry:0,lastSentXp:-1,lastSentNick:'',lastSentAt:0,syncing:false,syncT:0,pendingSync:false,retryIn:0,cosCols:null,pidCols:null,uidCols:null,needNick:false,askedNick:false,lastError:'',wkRows:null,wkOffline:false,wkLoading:false,wkLastFetch:0,wkLastTry:0,wkError:'',wkMissing:false,duelTotal:0,autoT:0,moRows:null,moOffline:false,moLoading:false,moLastFetch:0,moLastTry:0,moError:'',moMissing:false,moTotal:0};
 if(S.sync&&S.sync.ok&&typeof S.sync.xp==='number'&&S.sync.xp>=0){RB.lastSentXp=S.sync.xp;RB.lastSentNick=S.sync.nick||'';RB.lastSentAt=S.sync.at||0}
 // ID estável do jogador (v17): um UUID criado uma única vez neste
@@ -1894,7 +1894,7 @@ function rbPos(rows,me,myXp,best){
 // ================= ranking online v7 =================
 const DUEL_GOAL=5000;
 const MAX_XP_DELTA=2500;
-const GAME_URL='https://ordememjogo.site/';
+const GAME_URL='https://ordememjogo.netlify.app/';
 async function rbUpsertWkInner(nick,cos){
  try{
   const wk=weekKey();
